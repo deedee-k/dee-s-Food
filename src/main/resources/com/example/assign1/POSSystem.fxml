@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="620.0" prefWidth="920.0" style="-fx-background-color: #F5F0E8;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.assign1.RestaurantController">
+
+    <!-- ===== TOP HEADER ===== -->
+    <top>
+        <VBox alignment="CENTER" spacing="6.0" style="-fx-background-color: #6B3A2A;" BorderPane.alignment="CENTER">
+            <padding><Insets bottom="18" top="18" /></padding>
+            <children>
+
+                <ImageView fitHeight="70.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@Logo.png" />
+               </image></ImageView>
+
+                <Label style="-fx-text-fill: #F5E6C8; -fx-font-size: 28; -fx-font-style: italic;" text="Dee's Food">
+                    <font><Font name="Century Schoolbook Italic" size="28.0" /></font>
+                    <effect>
+                        <DropShadow color="#3a1a0a" offsetX="1" offsetY="2" radius="6" />
+                    </effect>
+                </Label>
+
+                <Label style="-fx-text-fill: #D4B896; -fx-font-size: 11; -fx-font-style: italic;" text="— Fine Dining, Simple Ordering —" />
+
+                <Label fx:id="timeLabel" style="-fx-text-fill: #E8D5B7; -fx-font-size: 12;" text="00:00:00" />
+
+            </children>
+        </VBox>
+    </top>
+
+    <!-- ===== CENTER: Menu Panels ===== -->
+    <center>
+        <HBox alignment="TOP_CENTER" spacing="16.0" BorderPane.alignment="CENTER">
+            <padding><Insets bottom="10" left="24" right="24" top="24" /></padding>
+            <children>
+
+                <!-- FOOD panel -->
+                <VBox prefWidth="240.0" spacing="10.0" style="-fx-background-color: #FDF6EC; -fx-background-radius: 10; -fx-border-color: #D4B896; -fx-border-radius: 10; -fx-border-width: 1;">
+                    <padding><Insets bottom="16" left="18" right="18" top="16" /></padding>
+                    <effect><DropShadow color="#c9a87880" offsetX="0" offsetY="3" radius="8" /></effect>
+                    <children>
+
+                        <Label style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #6B3A2A;" text="🍽  Food" />
+                        <Separator style="-fx-background-color: #D4B896;" />
+
+                        <CheckBox fx:id="pizzaCheck" mnemonicParsing="false" onAction="#calculateTotal" style="-fx-font-size: 13; -fx-text-fill: #3D2010;" text="Pizza" />
+                        <Label style="-fx-font-size: 11; -fx-text-fill: #8B5E3C; -fx-padding: 0 0 4 20;" text="M 70.00" />
+
+                        <CheckBox fx:id="chickenCheck" mnemonicParsing="false" onAction="#calculateTotal" style="-fx-font-size: 13; -fx-text-fill: #3D2010;" text="Rice + Chicken" />
+                        <Label style="-fx-font-size: 11; -fx-text-fill: #8B5E3C; -fx-padding: 0 0 4 20;" text="M 80.00" />
+
+                        <CheckBox fx:id="burgerCheck" mnemonicParsing="false" onAction="#calculateTotal" style="-fx-font-size: 13; -fx-text-fill: #3D2010;" text="Burger + Chips" />
+                        <Label style="-fx-font-size: 11; -fx-text-fill: #8B5E3C; -fx-padding: 0 0 4 20;" text="M 65.00" />
+
+                        <CheckBox fx:id="sandwichCheck" mnemonicParsing="false" onAction="#calculateTotal" style="-fx-font-size: 13; -fx-text-fill: #3D2010;" text="Sandwich" />
+                        <Label style="-fx-font-size: 11; -fx-text-fill: #8B5E3C; -fx-padding: 0 0 0 20;" text="M 40.00" />
+
+                    </children>
+                </VBox>
+
+                <!-- DESSERT panel -->
+                <VBox prefWidth="240.0" spacing="10.0" style="-fx-background-color: #FDF6EC; -fx-background-radius: 10; -fx-border-color: #D4B896; -fx-border-radius: 10; -fx-border-width: 1;">
+                    <padding><Insets bottom="16" left="18" right="18" top="16" /></padding>
+                    <effect><DropShadow color="#c9a87880" offsetX="0" offsetY="3" radius="8" /></effect>
+                    <children>
+
+                        <Label style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #6B3A2A;" text="🍰  Dessert" />
+                        <Separator style="-fx-background-color: #D4B896;" />
+
+                        <RadioButton fx:id="icecream" mnemonicParsing="false" onAction="#calculateTotal" style="-fx-font-size: 13; -fx-text-fill: #3D2010;" text="Ice Cream">
+                            <toggleGroup><ToggleGroup fx:id="Dessert" /></toggleGroup>
+                        </RadioButton>
+                        <Label style="-fx-font-size: 11; -fx-text-fill: #8B5E3C; -fx-padding: 0 0 4 20;" text="M 25.00" />
+
+                        <RadioButton fx:id="cake" mnemonicParsing="false" onAction="#calculateTotal" style="-fx-font-size: 13; -fx-text-fill: #3D2010;" text="Blackforest Cake" toggleGroup="$Dessert" />
+                        <Label style="-fx-font-size: 11; -fx-text-fill: #8B5E3C; -fx-padding: 0 0 4 20;" text="M 30.00" />
+
+                        <RadioButton fx:id="chococake" mnemonicParsing="false" onAction="#calculateTotal" style="-fx-font-size: 13; -fx-text-fill: #3D2010;" text="Chocolate Cake" toggleGroup="$Dessert" />
+                        <Label style="-fx-font-size: 11; -fx-text-fill: #8B5E3C; -fx-padding: 0 0 0 20;" text="M 35.00" />
+
+                    </children>
+                </VBox>
+
+                <!-- DRINKS panel -->
+                <VBox prefWidth="240.0" spacing="10.0" style="-fx-background-color: #FDF6EC; -fx-background-radius: 10; -fx-border-color: #D4B896; -fx-border-radius: 10; -fx-border-width: 1;">
+                    <padding><Insets bottom="16" left="18" right="18" top="16" /></padding>
+                    <effect><DropShadow color="#c9a87880" offsetX="0" offsetY="3" radius="8" /></effect>
+                    <children>
+
+                        <Label style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #6B3A2A;" text="🥤  Drinks" />
+                        <Separator style="-fx-background-color: #D4B896;" />
+
+                        <MenuButton fx:id="drinkMenu" maxWidth="Infinity" mnemonicParsing="false" style="-fx-background-color: #E8D5B7; -fx-text-fill: #3D2010; -fx-font-size: 13; -fx-background-radius: 6; -fx-border-color: #C4A882; -fx-border-radius: 6;" text="Select a Drink">
+                            <items>
+                                <MenuItem fx:id="sprite" mnemonicParsing="false" onAction="#selectSprite" text="Sprite  –  M15" />
+                                <MenuItem fx:id="coke" mnemonicParsing="false" onAction="#selectCoke" text="Coke  –  M15" />
+                                <MenuItem fx:id="juice" mnemonicParsing="false" onAction="#selectJuice" text="Juice  –  M18" />
+                                <MenuItem fx:id="noDrink" mnemonicParsing="false" onAction="#selectNoDrink" text="No Drink" />
+                            </items>
+                        </MenuButton>
+
+                        <Label fx:id="drinkLabel" style="-fx-text-fill: #A08060; -fx-font-size: 11; -fx-font-style: italic;" text="None selected" />
+
+                        <Separator style="-fx-background-color: #E0CCAA;" />
+
+                        <Label style="-fx-font-size: 11; -fx-text-fill: #8B5E3C;" text="Sprite / Coke  –  M 15.00" />
+                        <Label style="-fx-font-size: 11; -fx-text-fill: #8B5E3C;" text="Juice  –  M 18.00" />
+
+                    </children>
+                </VBox>
+
+            </children>
+        </HBox>
+    </center>
+
+    <!-- ===== BOTTOM: Totals & Buttons ===== -->
+    <bottom>
+        <VBox spacing="14.0" style="-fx-background-color: #EDE0CC; -fx-border-color: #C4A882; -fx-border-width: 1 0 0 0;" BorderPane.alignment="CENTER">
+            <padding><Insets bottom="16" left="24" right="24" top="16" /></padding>
+            <children>
+
+                <!-- Total / Cash / Change row -->
+                <HBox alignment="CENTER" spacing="20.0">
+                    <children>
+                        <Label style="-fx-font-weight: bold; -fx-font-size: 13; -fx-text-fill: #3D2010;" text="Total (M):" />
+                        <TextField fx:id="total" editable="false" prefWidth="110.0" style="-fx-background-color: #FDF6EC; -fx-border-color: #C4A882; -fx-border-radius: 5; -fx-background-radius: 5; -fx-font-weight: bold; -fx-text-fill: #6B3A2A; -fx-font-size: 13;" />
+
+                        <Label style="-fx-font-weight: bold; -fx-font-size: 13; -fx-text-fill: #3D2010;" text="Cash Paid (M):" />
+                        <TextField fx:id="cash" prefWidth="110.0" promptText="Enter amount" style="-fx-background-color: #FDF6EC; -fx-border-color: #C4A882; -fx-border-radius: 5; -fx-background-radius: 5; -fx-font-size: 13;" />
+
+                        <Label style="-fx-font-weight: bold; -fx-font-size: 13; -fx-text-fill: #3D2010;" text="Change (M):" />
+                        <TextField fx:id="change" editable="false" prefWidth="110.0" style="-fx-background-color: #FDF6EC; -fx-border-color: #C4A882; -fx-border-radius: 5; -fx-background-radius: 5; -fx-font-size: 13;" />
+                    </children>
+                </HBox>
+
+                <!-- Buttons row -->
+                <HBox alignment="CENTER" spacing="14.0">
+                    <children>
+                        <Button fx:id="calculate" mnemonicParsing="false" onAction="#calculateTotal" prefHeight="34.0" prefWidth="115.0" style="-fx-background-color: #6B3A2A; -fx-text-fill: #F5E6C8; -fx-font-weight: bold; -fx-font-size: 13; -fx-background-radius: 20; -fx-cursor: hand;" text="Calculate" />
+                        <Button fx:id="reset" mnemonicParsing="false" onAction="#resetSystem" prefHeight="34.0" prefWidth="115.0" style="-fx-background-color: #B8860B; -fx-text-fill: #FDF6EC; -fx-font-weight: bold; -fx-font-size: 13; -fx-background-radius: 20; -fx-cursor: hand;" text="Reset" />
+                        <Button fx:id="save" mnemonicParsing="false" onAction="#saveTransaction" prefHeight="34.0" prefWidth="115.0" style="-fx-background-color: #5C7A3E; -fx-text-fill: #F0F5E8; -fx-font-weight: bold; -fx-font-size: 13; -fx-background-radius: 20; -fx-cursor: hand;" text="Save" />
+                        <Button fx:id="exit" mnemonicParsing="false" onAction="#exitSystem" prefHeight="34.0" prefWidth="115.0" style="-fx-background-color: #7A6050; -fx-text-fill: #F5EEE8; -fx-font-weight: bold; -fx-font-size: 13; -fx-background-radius: 20; -fx-cursor: hand;" text="Exit" />
+                    </children>
+                </HBox>
+
+                <!-- Status message -->
+                <Label fx:id="statusLabel" maxWidth="Infinity" style="-fx-text-fill: #8B6040; -fx-font-size: 11; -fx-font-style: italic;" text="" />
+
+            </children>
+        </VBox>
+    </bottom>
+
+</BorderPane>

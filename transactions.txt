@@ -1,0 +1,80 @@
+------ Transaction ------
+Date/Time : 09/03/2026 20:31:12
+Food      : Sandwich
+Dessert   : None
+Drink     : Sprite
+Total     : M55.00
+Cash      : M60
+Change    : M5.00
+-------------------------
+
+------ Transaction ------
+Date/Time : 09/03/2026 20:35:15
+Food      : Pizza
+Dessert   : Ice Cream
+Drink     : Sprite
+Total     : M 110.00
+Cash      : M 150
+Change    : M 40.00
+-------------------------
+
+------ Transaction ------
+Date/Time : 09/03/2026 20:44:45
+Food      : Pizza
+Dessert   : Ice Cream
+Drink     : Sprite
+Total     : M 110.00
+Cash      : M 150
+Change    : M 40.00
+-------------------------
+
+------ Transaction ------
+Date/Time : 09/03/2026 21:08:53
+Food      : None
+Dessert   : None
+Drink     : None
+Total     : M 0.00
+Cash      : M 
+Change    : M 
+-------------------------
+
+------ Transaction ------
+Date/Time : 10/03/2026 10:20:30
+Food      : Pizza
+Dessert   : None
+Drink     : None
+Total     : M 70.00
+Cash      : M 100
+Change    : M 30.00
+-------------------------
+
+------ Transaction ------
+Date/Time : 10/03/2026 11:14:35
+Food      : Pizza
+Dessert   : Ice Cream
+Drink     : None
+Total     : M 95.00
+Cash      : M 200
+Change    : M 105.00
+-------------------------
+
+------ Transaction ------
+Date/Time : 10/03/2026 18:54:12
+Food      : None
+Dessert   : Blackforest Cake
+Drink     : None
+Total     : M 30.00
+Cash      : M 40
+Change    : M 10.00
+-------------------------
+
+------ Transaction ------
+Date/Time : 10/03/2026 21:04:54
+Food      : Rice+Chicken
+Dessert   : Chocolate Cake
+Drink     : Coke
+Total     : M 130.00
+Cash      : M 130
+Change    : M 0.00
+-------------------------
+

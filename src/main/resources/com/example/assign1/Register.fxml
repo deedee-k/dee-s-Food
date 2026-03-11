@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox
+        maxHeight="-Infinity" maxWidth="-Infinity"
+        minHeight="-Infinity" minWidth="-Infinity"
+        prefHeight="600.0" prefWidth="420.0"
+        alignment="CENTER" spacing="0"
+        style="-fx-background-color: #F5F0E8;"
+        xmlns="http://javafx.com/javafx/17.0.12"
+        xmlns:fx="http://javafx.com/fxml/1"
+        fx:controller="com.example.assign1.RegisterController">
+
+    <!-- ===== HEADER ===== -->
+    <VBox alignment="CENTER" spacing="6"
+          style="-fx-background-color: #6B3A2A;">
+        <padding><Insets top="22" bottom="18"/></padding>
+
+        <ImageView fitHeight="60.0" fitWidth="60.0"
+                   pickOnBounds="true" preserveRatio="true">
+            <image><Image url="@Logo.png" /></image>
+        </ImageView>
+
+        <Label text="Dee's Food"
+               style="-fx-text-fill: #F5E6C8; -fx-font-size: 26; -fx-font-style: italic;">
+            <font><Font name="Century Schoolbook Italic" size="26.0"/></font>
+            <effect>
+                <DropShadow color="#3a1a0a" radius="6" offsetX="1" offsetY="2"/>
+            </effect>
+        </Label>
+
+        <Label text="— Create an Account —"
+               style="-fx-text-fill: #D4B896; -fx-font-size: 12; -fx-font-style: italic;" />
+    </VBox>
+
+    <!-- ===== REGISTER CARD ===== -->
+    <VBox alignment="CENTER" spacing="12"
+          style="-fx-background-color: #FDF6EC;
+                 -fx-background-radius: 0 0 12 12;
+                 -fx-border-color: #D4B896;
+                 -fx-border-width: 0 1 1 1;
+                 -fx-border-radius: 0 0 12 12;">
+        <padding><Insets top="24" right="50" bottom="24" left="50"/></padding>
+        <effect><DropShadow color="#c9a87860" radius="10" offsetX="0" offsetY="4"/></effect>
+
+        <!-- Full Name -->
+        <Label text="Full Name"
+               maxWidth="Infinity"
+               style="-fx-font-size: 12; -fx-font-weight: bold; -fx-text-fill: #5A3020;" />
+        <TextField fx:id="nameField"
+                   promptText="Enter your full name"
+                   maxWidth="Infinity"
+                   style="-fx-background-color: #F5F0E8; -fx-border-color: #C4A882;
+                          -fx-border-radius: 6; -fx-background-radius: 6;
+                          -fx-padding: 8 12 8 12; -fx-font-size: 13;
+                          -fx-text-fill: #3D2010;" />
+
+        <!-- Username -->
+        <Label text="Username"
+               maxWidth="Infinity"
+               style="-fx-font-size: 12; -fx-font-weight: bold; -fx-text-fill: #5A3020;" />
+        <TextField fx:id="usernameField"
+                   promptText="Choose a username"
+                   maxWidth="Infinity"
+                   style="-fx-background-color: #F5F0E8; -fx-border-color: #C4A882;
+                          -fx-border-radius: 6; -fx-background-radius: 6;
+                          -fx-padding: 8 12 8 12; -fx-font-size: 13;
+                          -fx-text-fill: #3D2010;" />
+
+        <!-- Password -->
+        <Label text="Password"
+               maxWidth="Infinity"
+               style="-fx-font-size: 12; -fx-font-weight: bold; -fx-text-fill: #5A3020;" />
+        <PasswordField fx:id="passwordField"
+                       promptText="Choose a password"
+                       maxWidth="Infinity"
+                       style="-fx-background-color: #F5F0E8; -fx-border-color: #C4A882;
+                              -fx-border-radius: 6; -fx-background-radius: 6;
+                              -fx-padding: 8 12 8 12; -fx-font-size: 13;
+                              -fx-text-fill: #3D2010;" />
+
+        <!-- Confirm Password -->
+        <Label text="Confirm Password"
+               maxWidth="Infinity"
+               style="-fx-font-size: 12; -fx-font-weight: bold; -fx-text-fill: #5A3020;" />
+        <PasswordField fx:id="confirmPasswordField"
+                       promptText="Re-enter your password"
+                       maxWidth="Infinity"
+                       onAction="#handleRegister"
+                       style="-fx-background-color: #F5F0E8; -fx-border-color: #C4A882;
+                              -fx-border-radius: 6; -fx-background-radius: 6;
+                              -fx-padding: 8 12 8 12; -fx-font-size: 13;
+                              -fx-text-fill: #3D2010;" />
+
+        <!-- Error label -->
+        <Label fx:id="errorLabel" text=""
+               maxWidth="Infinity"
+               style="-fx-text-fill: #AA1111; -fx-font-size: 11; -fx-font-style: italic;"
+               visible="false" managed="false" />
+
+        <!-- Success label -->
+        <Label fx:id="successLabel" text=""
+               maxWidth="Infinity"
+               style="-fx-text-fill: #3A6B20; -fx-font-size: 11; -fx-font-style: italic;"
+               visible="false" managed="false" />
+
+        <!-- Register button -->
+        <Button fx:id="registerButton"
+                text="Create Account"
+                maxWidth="Infinity"
+                onAction="#handleRegister"
+                mnemonicParsing="false"
+                style="-fx-background-color: #6B3A2A; -fx-text-fill: #F5E6C8;
+                       -fx-font-size: 14; -fx-font-weight: bold;
+                       -fx-background-radius: 20; -fx-padding: 10 0 10 0;
+                       -fx-cursor: hand;" />
+
+        <!-- Back to login link -->
+        <HBox alignment="CENTER" spacing="6">
+            <Label text="Already have an account?"
+                   style="-fx-text-fill: #8B6040; -fx-font-size: 11;" />
+            <Hyperlink fx:id="backToLogin"
+                       text="Login here"
+                       onAction="#goToLogin"
+                       style="-fx-text-fill: #6B3A2A; -fx-font-size: 11;
+                              -fx-font-weight: bold; -fx-border-color: transparent;" />
+        </HBox>
+
+    </VBox>
+
+    <Region VBox.vgrow="ALWAYS" maxHeight="40" />
+
+</VBox>
